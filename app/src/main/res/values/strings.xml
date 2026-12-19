@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseEye Music</string>
+    <string name="tab_player">Player</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_overlays">Overlay</string>
+    <string name="tab_virtualizer">Virtualizer</string>
+    <string name="tab_settings">Theme</string>
+    <string name="scan_music">Scan Device Music</string>
+    <string name="grant_overlay">Enable Floating Permission</string>
+    <string name="grant_audio">Enable Audio / Visualizer Permission</string>
+    <string name="grant_storage">Enable Storage Scan Permission</string>
+    <string name="freq_overlay">Floating Frequency Bar</string>
+    <string name="eye_overlay">Floating Eye Button</string>
+    <string name="virt_overlay">Keyboard / Mouse Virtualizer</string>
+    <string name="snap_top">Snap Top (Auto-Rotate 180°)</string>
+    <string name="snap_bottom">Snap Bottom</string>
+    <string name="save_layout">Save Layout</string>
+    <string name="saved_ok">Saved successfully</string>
+    <string name="search_hint">Search songs, artists, folders…</string>
+    <string name="no_tracks">No music files found yet. Tap Scan Device Music.</string>
+    <string name="code_editor">Custom Visual Code (JSON)</string>
+    <string name="apply_code">Apply &amp; Save Code</string>
+    <string name="reset_code">Reset Preset</string>
+    <string name="mode_keyboard">Keyboard Only</string>
+    <string name="mode_mouse">Mouse Cursor Only</string>
+    <string name="mode_both">Both (Keyboard + Mouse)</string>
+    <string name="engine_label">DSP Engine</string>
+    <string name="language_label">Language</string>
+    <string name="follow_system">Follow System</string>
+    <string name="notif_channel_playback">Music Playback</string>
+    <string name="notif_channel_overlay">Floating Overlays</string>
+    <string name="hw_input_desc">Reads physical USB/Bluetooth keyboard key presses only, to light up the keyboard overlay. It does not read screen content or change your input.</string>
+</resources>

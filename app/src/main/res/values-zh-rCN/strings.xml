@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseEye Music</string>
+    <string name="tab_player">播放器</string>
+    <string name="tab_library">音乐库</string>
+    <string name="tab_overlays">悬浮窗</string>
+    <string name="tab_virtualizer">虚拟键鼠</string>
+    <string name="tab_settings">主题</string>
+    <string name="scan_music">扫描本地音乐</string>
+    <string name="grant_overlay">开启悬浮窗权限</string>
+    <string name="grant_audio">开启音频可视化权限</string>
+    <string name="grant_storage">开启存储扫描权限</string>
+    <string name="freq_overlay">悬浮音乐频谱栏</string>
+    <string name="eye_overlay">悬浮动态眼睛按钮</string>
+    <string name="virt_overlay">键盘/鼠标虚拟可视化</string>
+    <string name="snap_top">吸附顶部 (自动旋转180°)</string>
+    <string name="snap_bottom">吸附底部</string>
+    <string name="save_layout">保存布局</string>
+    <string name="saved_ok">已保存</string>
+    <string name="search_hint">搜索歌曲、歌手、文件夹…</string>
+    <string name="no_tracks">未找到音乐文件，请点击扫描。</string>
+    <string name="code_editor">自定义视觉代码 (JSON)</string>
+    <string name="apply_code">应用并保存代码</string>
+    <string name="reset_code">重置预设</string>
+    <string name="mode_keyboard">仅键盘</string>
+    <string name="mode_mouse">仅鼠标指针</string>
+    <string name="mode_both">键盘 + 鼠标</string>
+    <string name="engine_label">DSP 引擎</string>
+    <string name="language_label">语言</string>
+    <string name="follow_system">跟随系统</string>
+    <string name="notif_channel_playback">音乐播放</string>
+    <string name="notif_channel_overlay">悬浮显示</string>
+</resources>

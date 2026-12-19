@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseEye Music</string>
+    <string name="tab_player">Reproductor</string>
+    <string name="tab_library">Biblioteca</string>
+    <string name="tab_overlays">Flotante</string>
+    <string name="tab_virtualizer">Virtualizador</string>
+    <string name="tab_settings">Tema</string>
+    <string name="scan_music">Escanear Música</string>
+    <string name="grant_overlay">Permitir Superposición</string>
+    <string name="grant_audio">Permitir Audio / Visualizador</string>
+    <string name="grant_storage">Permitir Almacenamiento</string>
+    <string name="freq_overlay">Barra de Frecuencia Flotante</string>
+    <string name="eye_overlay">Botón Ojo Flotante</string>
+    <string name="virt_overlay">Virtualizador Teclado / Ratón</string>
+    <string name="snap_top">Anclar Arriba (Rotar 180°)</string>
+    <string name="snap_bottom">Anclar Abajo</string>
+    <string name="save_layout">Guardar Diseño</string>
+    <string name="saved_ok">Guardado correctamente</string>
+    <string name="search_hint">Buscar canciones, artistas…</string>
+    <string name="no_tracks">No se encontraron pistas. Toca Escanear Música.</string>
+    <string name="code_editor">Código Visual Personalizado (JSON)</string>
+    <string name="apply_code">Aplicar y Guardar</string>
+    <string name="reset_code">Restablecer Preset</string>
+    <string name="mode_keyboard">Solo Teclado</string>
+    <string name="mode_mouse">Solo Ratón</string>
+    <string name="mode_both">Ambos (Teclado + Ratón)</string>
+    <string name="engine_label">Motor DSP</string>
+    <string name="language_label">Idioma</string>
+    <string name="follow_system">Seguir Sistema</string>
+    <string name="notif_channel_playback">Reproducción de Música</string>
+    <string name="notif_channel_overlay">Capas Flotantes</string>
+</resources>
