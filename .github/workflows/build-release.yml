@@ -25,12 +25,16 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android NDK r26d
         run: |
-          yes | sdkmanager --install "ndk;26.3.11579264" "platforms;android-35" "build-tools;35.0.0" > /dev/null
-          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/26.3.11579264" >> $GITHUB_ENV
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1)"
+          echo "Using SDK_ROOT=$SDK_ROOT"
+          echo "Using SDKMANAGER=$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "ndk;26.3.11579264" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/26.3.11579264" >> "$GITHUB_ENV"
 
       - name: Install Rust toolchain & Android targets
         uses: dtolnay/rust-toolchain@stable
@@ -49,22 +53,22 @@ jobs:
       - name: Prepare signing keystore
         run: |
           if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/release.jks
-            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV
-            echo "KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
-            echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> $GITHUB_ENV
-            echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> $GITHUB_ENV
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> "$GITHUB_ENV"
           else
             keytool -genkeypair -v \
-              -keystore $RUNNER_TEMP/release.jks \
+              -keystore "$RUNNER_TEMP/release.jks" \
               -alias pulseeye \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass pulseeye123 -keypass pulseeye123 \
               -dname "CN=PulseEye Music, OU=App, O=Scripting-404, L=ID, ST=Lampung, C=ID"
-            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV
-            echo "KEYSTORE_PASSWORD=pulseeye123" >> $GITHUB_ENV
-            echo "KEY_ALIAS=pulseeye" >> $GITHUB_ENV
-            echo "KEY_PASSWORD=pulseeye123" >> $GITHUB_ENV
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=pulseeye123" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=pulseeye" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=pulseeye123" >> "$GITHUB_ENV"
           fi
 
       - name: Setup Gradle 8.9
@@ -77,8 +81,7 @@ jobs:
           gradle assembleRelease --stacktrace
           mkdir -p release_out
           APK_FILE=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          echo "Found APK: $APK_FILE"
-          cp "$APK_FILE" release_out/PulseEye-Music-v1.0.${{ github.run_number }}.apk
+          cp "$APK_FILE" "release_out/PulseEye-Music-v1.0.${{ github.run_number }}.apk"
           ls -lh release_out/
 
       - name: Upload APK workflow artifact
@@ -92,11 +95,7 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: PulseEye Music v1.0.${{ github.run_number }}
-          body: |
-            ## PulseEye Music (Rust DSP + Floating Visualizer & Eye Button)
-            - Build otomatis dari commit `${{ github.sha }}`
-            - Native engine: **Rust FFT (`librust_dsp.so`)** untuk `arm64-v8a` & `armeabi-v7a`
-            - Fitur: Pemutar musik, scan penyimpanan, frekuensi mengambang (snap atas/bawah + auto-rotasi 180°), tombol mata bulat mengambang (kedip & lirik acak natural), virtualizer keyboard/mouse + editor kode JSON kustom, tema dark/rainbow/cyberpunk, multi-bahasa, UI full-screen edge-to-edge.
+          body: "Build otomatis PulseEye Music (Rust DSP + Floating Visualizer & Eye Button) dari commit ${{ github.sha }}."
           files: release_out/*.apk
           draft: false
           prerelease: false
