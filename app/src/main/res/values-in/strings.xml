@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseEye Music</string>
+    <string name="tab_player">Pemutar</string>
+    <string name="tab_library">Musik</string>
+    <string name="tab_overlays">Overlay</string>
+    <string name="tab_virtualizer">Virtualizer</string>
+    <string name="tab_settings">Tema</string>
+    <string name="scan_music">Pindai Musik Perangkat</string>
+    <string name="grant_overlay">Izinkan Tampil di Atas Aplikasi</string>
+    <string name="grant_audio">Izinkan Audio &amp; Visualizer</string>
+    <string name="grant_storage">Izinkan Akses Penyimpanan</string>
+    <string name="freq_overlay">Frekuensi Musik Mengambang</string>
+    <string name="eye_overlay">Tombol Mata Mengambang</string>
+    <string name="virt_overlay">Virtualizer Keyboard &amp; Mouse</string>
+    <string name="snap_top">Tempel Atas (Rotasi Otomatis 180°)</string>
+    <string name="snap_bottom">Tempel Bawah</string>
+    <string name="save_layout">Simpan Posisi</string>
+    <string name="saved_ok">Berhasil disimpan</string>
+    <string name="search_hint">Cari lagu, artis, folder…</string>
+    <string name="no_tracks">Belum ada lagu ditemukan. Ketuk Pindai Musik Perangkat.</string>
+    <string name="code_editor">Kode Visual Kustom (JSON)</string>
+    <string name="apply_code">Terapkan &amp; Simpan Kode</string>
+    <string name="reset_code">Reset Preset</string>
+    <string name="mode_keyboard">Hanya Keyboard</string>
+    <string name="mode_mouse">Hanya Mouse Kursor</string>
+    <string name="mode_both">Keduanya (Keyboard + Mouse)</string>
+    <string name="engine_label">Engine DSP</string>
+    <string name="language_label">Bahasa</string>
+    <string name="follow_system">Ikuti Sistem</string>
+    <string name="notif_channel_playback">Pemutaran Musik</string>
+    <string name="notif_channel_overlay">Overlay Mengambang</string>
+    <string name="hw_input_desc">Membaca tombol keyboard USB/Bluetooth fisik untuk menyalakan overlay NohBoard</string>
+</resources>
