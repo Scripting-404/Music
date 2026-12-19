@@ -1,0 +1,3 @@
+-keep class com.scripting404.pulseeyemusic.audio.RustDspEngine { *; }
+-keep class com.scripting404.pulseeyemusic.model.** { *; }
+-keepattributes Signature, *Annotation*
