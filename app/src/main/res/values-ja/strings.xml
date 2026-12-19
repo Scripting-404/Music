@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseEye Music</string>
+    <string name="tab_player">プレーヤー</string>
+    <string name="tab_library">ライブラリ</string>
+    <string name="tab_overlays">オーバーレイ</string>
+    <string name="tab_virtualizer">バーチャライザー</string>
+    <string name="tab_settings">テーマ</string>
+    <string name="scan_music">音楽をスキャン</string>
+    <string name="grant_overlay">オーバーレイ権限を許可</string>
+    <string name="grant_audio">オーディオ権限を許可</string>
+    <string name="grant_storage">ストレージ権限を許可</string>
+    <string name="freq_overlay">フローティング周波数バー</string>
+    <string name="eye_overlay">フローティング目ボタン</string>
+    <string name="virt_overlay">キーボード / マウス表示</string>
+    <string name="snap_top">上に固定 (180°自動回転)</string>
+    <string name="snap_bottom">下に固定</string>
+    <string name="save_layout">レイアウト保存</string>
+    <string name="saved_ok">保存しました</string>
+    <string name="search_hint">曲・アーティストを検索…</string>
+    <string name="no_tracks">音楽ファイルが見つかりません。</string>
+    <string name="code_editor">カスタム表示コード (JSON)</string>
+    <string name="apply_code">適用して保存</string>
+    <string name="reset_code">リセット</string>
+    <string name="mode_keyboard">キーボードのみ</string>
+    <string name="mode_mouse">マウスのみ</string>
+    <string name="mode_both">両方</string>
+    <string name="engine_label">DSPエンジン</string>
+    <string name="language_label">言語</string>
+    <string name="follow_system">システムに従う</string>
+    <string name="notif_channel_playback">音楽再生</string>
+    <string name="notif_channel_overlay">フローティング表示</string>
+</resources>
